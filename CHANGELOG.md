@@ -22,4 +22,4 @@ Todos los cambios relevantes se documentan aquí. El formato sigue
 - Android no permite interceptar el campo de texto de otras apps; Cifra opera sobre el portapapeles.
 - El APK es universal (sin librerías nativas) y compatible con ARM64, ARMv7, x86 y x86_64.
 
-[1.0.0]: https://github.com/cifra-app/cifra-android/releases/tag/v1.0.0
+[1.0.0]: https://github.com/BJZR/cifra-android/releases/tag/v1.0.0

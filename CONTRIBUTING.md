@@ -10,7 +10,7 @@ Gracias por querer mejorar Cifra.
 ## Desarrollo
 
 ```bash
-git clone https://github.com/cifra-app/cifra-android.git
+git clone https://github.com/BJZR/cifra-android.git
 cd cifra-android
 ./gradlew :app:assembleDebug
 ```
