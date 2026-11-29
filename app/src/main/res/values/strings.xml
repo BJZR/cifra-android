@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cifra</string>
+
+    <string name="channel_name">Botón flotante</string>
+    <string name="channel_description">Mantiene el botón flotante de Cifra disponible.</string>
+    <string name="notification_title">Cifra está activo</string>
+    <string name="notification_text">Toca el botón flotante para cifrar o descifrar el portapapeles.</string>
+    <string name="start_overlay">Iniciar burbuja</string>
+    <string name="stop_overlay">Detener burbuja</string>
+
+    <string name="overlay_add_failed">No se pudo mostrar la burbuja. Revisa el permiso de superposición.</string>
+    <string name="overlay_encrypted">Cifrado copiado (%1$d caracteres).</string>
+    <string name="overlay_decrypted">Texto descifrado copiado (%1$d caracteres).</string>
+    <string name="overlay_ready">Permiso concedido. Puedes iniciar la burbuja.</string>
+    <string name="overlay_running">Burbuja activa.</string>
+    <string name="overlay_permission_needed">Falta el permiso «Mostrar sobre otras apps».</string>
+    <string name="overlay_already_enabled">El permiso de superposición ya está concedido.</string>
+    <string name="overlay_started">Burbuja iniciada.</string>
+    <string name="overlay_stopped">Burbuja detenida.</string>
+
+    <string name="password_saved">Contraseña guardada en el almacén seguro.</string>
+    <string name="password_missing">Sin contraseña guardada.</string>
+    <string name="password_too_short">Usa al menos 4 caracteres.</string>
+
+    <string name="keys_ready">Par listo · huella %1$s</string>
+    <string name="keys_missing">Sin par de claves.</string>
+    <string name="keys_generated">Par de claves generado.</string>
+    <string name="keys_imported">Clave importada.</string>
+
+    <string name="error_empty_clipboard">El portapapeles está vacío.</string>
+    <string name="error_empty_input">Escribe o pega un texto primero.</string>
+    <string name="error_no_password">Guarda una contraseña antes de continuar.</string>
+    <string name="error_no_private_key">Necesitas tu clave privada para leer este mensaje.</string>
+    <string name="error_crypto">Error: %1$s</string>
+    <string name="copied">Copiado al portapapeles.</string>
+    <string name="version_label">Cifra v%1$s · cifrado local, sin conexión</string>
+</resources>

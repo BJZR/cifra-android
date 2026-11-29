@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/menu_background"
+    android:orientation="vertical"
+    android:padding="12dp"
+    tools:ignore="HardcodedText"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CIFRA · portapapeles"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/menuStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:text="Copia un texto y elige una acción."
+        android:textColor="#B9BBCC"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/menuEncrypt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cifrar portapapeles"
+        android:textAllCaps="false" />
+
+    <Button
+        android:id="@+id/menuDecrypt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Descifrar portapapeles"
+        android:textAllCaps="false" />
+
+    <Button
+        android:id="@+id/menuOpenApp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Abrir Cifra"
+        android:textAllCaps="false" />
+
+    <Button
+        android:id="@+id/menuClose"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cerrar menú"
+        android:textAllCaps="false" />
+</LinearLayout>
