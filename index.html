@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cifra: oculta y visualiza mensajes con cifrado portable, botón flotante en Android y visor web.">
+  <title>Cifra · mensajes ocultos, cifrado portable</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <span>Cifra</span>
+    </a>
+    <nav>
+      <a href="#como">Cómo funciona</a>
+      <a href="#teclado">Teclado</a>
+      <a href="#visor">Visor</a>
+      <a href="#faq">Preguntas</a>
+      <a class="cta" href="https://github.com/BJZR/cifra-android/releases" target="_blank" rel="noopener">Descargar APK</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="pill">Cifrado local · sin servidores · código abierto</span>
+        <h1>Escribe con normalidad.<br><em>Envía solo el secreto.</em></h1>
+        <p>Cifra convierte tu texto en un token ilegible. Escribes en WhatsApp o Instagram con el teclado Cifra, pulsas 🔒 y envías sin salir del chat. La otra persona pulsa 🔓 y vuelve a leerlo.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/BJZR/cifra-android/releases" target="_blank" rel="noopener">Descargar para Android</a>
+          <a class="button ghost" href="#visor">Probar en el navegador</a>
+        </div>
+        <p class="fineprint">APK universal: ARM64, ARMv7, x86 y x86_64 con el mismo archivo.</p>
+      </div>
+      <div class="hero-card" aria-label="Ejemplo de mensaje cifrado">
+        <div class="chat-bubble outgoing">CIFRA1:TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQ...</div>
+        <div class="chat-bubble incoming">🔒 Mensaje cifrado recibido</div>
+        <div class="chat-bubble revealed">Contraseña correcta · texto visible aquí</div>
+        <div class="card-caption">El mismo token se lee en Android, en esta web y con la CLI.</div>
+      </div>
+    </section>
+
+    <section id="como" class="section">
+      <h2>Cómo funciona</h2>
+      <div class="grid">
+        <article class="card"><span class="num">01</span><h3>Guarda una contraseña</h3><p>Ambas personas acuerdan la misma clave. Se guarda cifrada en tu dispositivo.</p></article>
+        <article class="card"><span class="num">02</span><h3>Activa el teclado Cifra</h3><p>Habilítalo en Ajustes de Android y elígelo como teclado. Solo se hace una vez.</p></article>
+        <article class="card"><span class="num">03</span><h3>Escribe y pulsa 🔒</h3><p>Escribes con normalidad en WhatsApp o Instagram. El botón Cifrar sustituye el texto del campo por el token.</p></article>
+        <article class="card"><span class="num">04</span><h3>Envía sin salir</h3><p>No cambias de app ni abres la configuración. Lo que se ve en el chat es un texto sin sentido.</p></article>
+        <article class="card"><span class="num">05</span><h3>Descifra al recibir</h3><p>La otra persona pega el token y pulsa 🔓 con su teclado Cifra, o usa esta web.</p></article>
+      </div>
+      <p class="notice"><strong>Importante:</strong> Android no permite que una app en segundo plano intercepte el cuadro de texto de otra app. La forma legítima es un teclado propio: el sistema te da acceso al campo mientras el teclado está activo. Cifra también ofrece un atajo con burbuja flotante y portapapeles.</p>
+    </section>
+
+    <section id="teclado" class="section">
+      <h2>Un teclado que cifra donde estás</h2>
+      <p class="lead">Olvídate de copiar, abrir la app y volver. Con el teclado de Cifra escribes en la conversación y cifras con una pulsación.</p>
+      <div class="grid">
+        <article class="card"><span class="num">🔒</span><h3>Cifrar</h3><p>Toma todo lo que hay en el campo de texto y lo sustituye por un token CIFRA1 o CIFRA2.</p></article>
+        <article class="card"><span class="num">🔓</span><h3>Descifrar</h3><p>Lee el token pegado en el campo y devuelve el mensaje legible en el mismo sitio.</p></article>
+        <article class="card"><span class="num">📋</span><h3>Pegar</h3><p>Pega el portapapeles directamente en el campo sin cambiar de teclado ni de app.</p></article>
+      </div>
+      <p class="notice">Si prefieres no cambiar de teclado: copia el texto y toca la burbuja flotante. Un toque cifra el texto plano o descifra un token; mantén pulsado para ver el menú.</p>
+    </section>
+
+    <section id="visor" class="section">
+      <h2>Visor y cifrador web</h2>
+      <p class="lead">Compatibles byte a byte con la app (modo CIFRA1). Todo ocurre en tu navegador con WebCrypto; nada sale del dispositivo.</p>
+      <div class="tool">
+        <label for="password">Contraseña compartida</label>
+        <input id="password" type="password" autocomplete="off" placeholder="La misma clave que en la app">
+
+        <label for="payload">Texto</label>
+        <textarea id="payload" rows="5" placeholder="Escribe un texto o pega un token CIFRA1:..."></textarea>
+
+        <div class="tool-actions">
+          <button id="encrypt" class="button primary" type="button">Cifrar</button>
+          <button id="decrypt" class="button ghost" type="button">Descifrar</button>
+          <button id="copy" class="button ghost" type="button">Copiar resultado</button>
+        </div>
+
+        <label for="result">Resultado</label>
+        <textarea id="result" rows="5" readonly></textarea>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Puedo usarlo en iPhone o PC?</summary><p>Sí. Esta web y la CLI Python leen y escriben exactamente el mismo formato CIFRA1 que la app Android.</p></details>
+      <details><summary>¿Necesita internet?</summary><p>No. La app no pide permiso de internet. La web solo descarga sus propios archivos estáticos y hace todo el cifrado localmente.</p></details>
+      <details><summary>¿Es seguro para secretos críticos?</summary><p>Está pensado para ocultar mensajes de miradas casuales. No sustituye a Signal ni ofrece forward secrecy. Consulta SECURITY.md antes de usarlo en algo sensible.</p></details>
+      <details><summary>¿Qué significan CIFRA1 y CIFRA2?</summary><p>CIFRA1 usa contraseña compartida (AES-GCM + PBKDF2). CIFRA2 usa un par de claves RSA con el que solo necesitas compartir la clave pública.</p></details>
+      <details><summary>¿Cómo cifra dentro de WhatsApp sin salir de la conversación?</summary><p>Con el teclado Cifra: el sistema permite a un teclado trabajar con el campo de texto activo. Escribes, pulsas 🔒 Cifrar y el campo queda cifrado. No hay servicios de accesibilidad ni permisos intrusivos.</p></details>
+      <details><summary>¿Y si no quiero cambiar de teclado?</summary><p>Usa la burbuja flotante: copia el texto, toca la burbuja y pega. Un toque cifra o descifra según lo que haya en el portapapeles.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Cifra · MIT · <a href="https://github.com/BJZR/cifra-android" target="_blank" rel="noopener">Código fuente</a> · <a href="https://github.com/BJZR/cifra-android/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacidad</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
