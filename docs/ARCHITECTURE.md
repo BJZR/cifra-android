@@ -7,7 +7,8 @@
 | Crypto | `Crypto.kt` | Formatos de token, derivación de clave, AES-GCM y RSA-OAEP |
 | Almacenamiento | `SecureStore.kt`, `Prefs.kt` | Secretos envueltos con Android Keystore y preferencias |
 | Entrada/salida | `Clipboard.kt` | Lectura y escritura del portapapeles |
-| Interfaz flotante | `OverlayService.kt` | Servicio en primer plano, burbuja arrastrable y menú |
+| Interfaz flotante | `OverlayService.kt` | Servicio en primer plano, burbuja arrastrable, toque inteligente y menú |
+| Teclado | `CifraKeyboard.kt` | IME que lee y reemplaza el campo de texto activo mediante `InputConnection` |
 | Arranque | `BootReceiver.kt` | Reinicio opcional de la burbuja |
 | UI | `MainActivity.kt` | Gestión de contraseña, claves, texto y permisos |
 

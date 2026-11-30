@@ -7,9 +7,8 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
-import android.os.Build
-import android.os.IBinder
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -21,9 +20,9 @@ import androidx.core.app.NotificationCompat
 import kotlin.math.abs
 
 /**
- * Foreground service that draws a small draggable bubble and a pop-up menu.
- * It never reads another app's text field: it only works on the clipboard,
- * which is stable, predictable and allowed on modern Android versions.
+ * Foreground service that draws a small draggable bubble.
+ * Single tap = smart action on the clipboard (encrypt if plain, decrypt if token).
+ * Long press = explicit menu. It never reads another app's text field.
  */
 class OverlayService : Service() {
 
@@ -70,7 +69,7 @@ class OverlayService : Service() {
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     private fun layoutParams(width: Int, height: Int): WindowManager.LayoutParams {
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val type = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         } else {
             @Suppress("DEPRECATION")
@@ -91,7 +90,7 @@ class OverlayService : Service() {
     private fun addBubble() {
         if (bubble != null) return
         val view = LayoutInflater.from(this).inflate(R.layout.overlay_bubble, null)
-        val params = layoutParams(dp(60), dp(60)).apply {
+        val params = layoutParams(dp(54), dp(54)).apply {
             x = dp(16)
             y = dp(140)
         }
@@ -101,8 +100,15 @@ class OverlayService : Service() {
         var touchX = 0f
         var touchY = 0f
         var moved = false
+        var longPressFired = false
 
-        view.setOnTouchListener { _, event ->
+        val longPress = Runnable {
+            longPressFired = true
+            addMenu()
+            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        }
+
+        view.setOnTouchListener { touchedView, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     startX = params.x
@@ -110,13 +116,18 @@ class OverlayService : Service() {
                     touchX = event.rawX
                     touchY = event.rawY
                     moved = false
+                    longPressFired = false
+                    touchedView.postDelayed(longPress, 420)
                     true
                 }
 
                 MotionEvent.ACTION_MOVE -> {
                     val dx = (event.rawX - touchX).toInt()
                     val dy = (event.rawY - touchY).toInt()
-                    if (abs(dx) + abs(dy) > 8) moved = true
+                    if (abs(dx) + abs(dy) > 8) {
+                        moved = true
+                        touchedView.removeCallbacks(longPress)
+                    }
                     params.x = startX + dx
                     params.y = startY + dy
                     runCatching { windowManager.updateViewLayout(view, params) }
@@ -124,7 +135,13 @@ class OverlayService : Service() {
                 }
 
                 MotionEvent.ACTION_UP -> {
-                    if (!moved) toggleMenu()
+                    touchedView.removeCallbacks(longPress)
+                    if (!moved && !longPressFired) quickAction()
+                    true
+                }
+
+                MotionEvent.ACTION_CANCEL -> {
+                    touchedView.removeCallbacks(longPress)
                     true
                 }
 
@@ -137,7 +154,7 @@ class OverlayService : Service() {
         runCatching {
             windowManager.addView(view, params)
         }.onFailure {
-            Toast.makeText(this, getString(R.string.overlay_add_failed), Toast.LENGTH_LONG).show()
+            toast(getString(R.string.overlay_add_failed))
             stopSelf()
         }
     }
@@ -158,15 +175,15 @@ class OverlayService : Service() {
         val maxX = (resources.displayMetrics.widthPixels - dp(272)).coerceAtLeast(0)
         val params = layoutParams(dp(260), WindowManager.LayoutParams.WRAP_CONTENT).apply {
             x = anchor.x.coerceIn(0, maxX)
-            y = anchor.y + dp(68)
+            y = anchor.y + dp(62)
         }
 
         val status = view.findViewById<TextView>(R.id.menuStatus)
         view.findViewById<Button>(R.id.menuEncrypt).setOnClickListener {
-            status.text = encryptClipboard()
+            status.text = encryptFromClipboard()
         }
         view.findViewById<Button>(R.id.menuDecrypt).setOnClickListener {
-            status.text = decryptClipboard()
+            status.text = decryptFromClipboard()
         }
         view.findViewById<Button>(R.id.menuOpenApp).setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
@@ -181,7 +198,7 @@ class OverlayService : Service() {
             windowManager.addView(view, params)
         }.onFailure {
             menu = null
-            Toast.makeText(this, getString(R.string.overlay_add_failed), Toast.LENGTH_LONG).show()
+            toast(getString(R.string.overlay_add_failed))
         }
     }
 
@@ -192,22 +209,42 @@ class OverlayService : Service() {
 
     // --------------------------------------------------------------- clipboard ops
 
-    private fun encryptClipboard(): String {
-        val text = Clipboard.read(this)
-            ?: return getString(R.string.error_empty_clipboard)
+    /** One tap: do the obvious thing with whatever is on the clipboard. */
+    private fun quickAction() {
+        val value = Clipboard.read(this)
+        if (value == null) {
+            toast(getString(R.string.error_empty_clipboard))
+            return
+        }
+        val message = if (Crypto.isEncrypted(value)) decryptValue(value) else encryptValue(value)
+        toast(message)
+        bubble?.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+    }
+
+    private fun encryptFromClipboard(): String {
+        val text = Clipboard.read(this) ?: return getString(R.string.error_empty_clipboard)
+        return encryptValue(text)
+    }
+
+    private fun decryptFromClipboard(): String {
+        val token = Clipboard.read(this) ?: return getString(R.string.error_empty_clipboard)
+        return decryptValue(token)
+    }
+
+    private fun encryptValue(text: String): String {
         val password = SecureStore.get(this, SecureStore.KEY_PASSWORD)
             ?: return getString(R.string.error_no_password)
-        return runCatching {
+        return try {
             val token = Crypto.encrypt(password, text)
             Clipboard.write(this, token)
             getString(R.string.overlay_encrypted, token.length)
-        }.getOrElse { getString(R.string.error_crypto, it.message.orEmpty()) }
+        } catch (error: Exception) {
+            getString(R.string.error_crypto, error.message.orEmpty())
+        }
     }
 
-    private fun decryptClipboard(): String {
-        val token = Clipboard.read(this)
-            ?: return getString(R.string.error_empty_clipboard)
-        return runCatching {
+    private fun decryptValue(token: String): String {
+        return try {
             val plain = if (token.trim().startsWith(Crypto.PREFIX_RSA, ignoreCase = true)) {
                 val privateKey = SecureStore.get(this, SecureStore.KEY_PRIVATE)
                     ?: return getString(R.string.error_no_private_key)
@@ -219,13 +256,19 @@ class OverlayService : Service() {
             }
             Clipboard.write(this, plain)
             getString(R.string.overlay_decrypted, plain.length)
-        }.getOrElse { getString(R.string.error_crypto, it.message.orEmpty()) }
+        } catch (error: Exception) {
+            getString(R.string.error_crypto, error.message.orEmpty())
+        }
+    }
+
+    private fun toast(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     // --------------------------------------------------------------- notification
 
     private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
             CHANNEL_ID,
             getString(R.string.channel_name),
@@ -235,8 +278,8 @@ class OverlayService : Service() {
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    private fun buildNotification() = run {
-        val immutable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+    private fun buildNotification(): android.app.Notification {
+        val immutable = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             PendingIntent.FLAG_IMMUTABLE
         } else {
             0
@@ -250,7 +293,7 @@ class OverlayService : Service() {
         val stopIntent = Intent(this, OverlayService::class.java).setAction(ACTION_STOP)
         val stopPendingIntent = PendingIntent.getService(this, 1, stopIntent, flags)
 
-        NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_lock)
             .setContentTitle(getString(R.string.notification_title))
             .setContentText(getString(R.string.notification_text))

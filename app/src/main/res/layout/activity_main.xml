@@ -225,7 +225,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Copia un texto en cualquier app, toca el botón flotante y elige Cifrar o Descifrar. El resultado vuelve al portapapeles."
+                android:text="@string/overlay_tap_hint"
                 android:textColor="@color/text_muted"
                 android:textSize="12sp" />
 
@@ -272,6 +272,42 @@
                 android:layout_height="wrap_content"
                 android:text="Iniciar la burbuja al encender el móvil"
                 android:textColor="@color/text_primary" />
+
+            <!-- Keyboard -->
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="5. Teclado Cifra (sin salir de la app)" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Escribe normalmente en WhatsApp o Instagram con el teclado Cifra y pulsa 🔒 Cifrar. El texto del campo se sustituye por el token, sin salir de la conversación."
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnKeyboardEnable"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Activar teclado"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnKeyboardPicker"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Elegir teclado"
+                    android:textAllCaps="false" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/textVersion"

@@ -42,6 +42,20 @@
                 android:value="floatingEncryptionControl" />
         </service>
 
+        <!-- Custom keyboard: encrypts the text already typed in another app. -->
+        <service
+            android:name=".CifraKeyboard"
+            android:exported="true"
+            android:label="@string/ime_label"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+
         <receiver
             android:name=".BootReceiver"
             android:exported="false"

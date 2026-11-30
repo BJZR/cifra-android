@@ -1,21 +1,24 @@
 # Cifra
 
-> Ocultador y visualizador de mensajes para Android con botón flotante, cifrado portable y visualizador web.
+> Teclado cifrador, burbuja flotante y visor web para mensajes portables en WhatsApp, Instagram y cualquier app.
 
-Cifra convierte un texto en un token cifrado (`CIFRA1:…` o `CIFRA2:…`) que puedes pegar en WhatsApp, Telegram, SMS o cualquier app. La otra persona copia el token, abre Cifra (o la página web) y lo descifra. El texto cifrado no revela el contenido original.
+Cifra convierte un texto en un token cifrado (`CIFRA1:…` o `CIFRA2:…`). Escribes con normalidad en WhatsApp o Instagram, pulsas **🔒 Cifrar** en el teclado de Cifra y el texto del campo se sustituye por el token **sin salir de la conversación**. La otra persona usa su teclado Cifra (o la web) para volver a leerlo.
+
+## Cómo usarlo sin salir de la conversación
+
+1. Configura una contraseña una sola vez en la app.
+2. Activa **Teclado Cifra** en Ajustes de Android y selecciónalo como teclado.
+3. En WhatsApp/Instagram escribe tu mensaje con ese teclado.
+4. Pulsa **🔒 Cifrar**: el campo pasa a contener `CIFRA1:…`. Envía.
+5. Al recibir un token, pégalo en el campo y pulsa **🔓 Descifrar**.
+
+Alternativa más rápida si no quieres cambiar de teclado: copia el texto, toca la burbuja flotante (**un toque** cifra si es texto plano y descifra si ya es un token) y pega. Mantén pulsada la burbuja para el menú completo.
 
 ## ⚠️ Limitación importante (léela primero)
 
-Android **no permite** que una app normal lea o modifique el cuadro de texto de otra app (WhatsApp, Telegram…). Cualquier proyecto que prometa «cifrar automáticamente justo antes de enviar» está mintiendo o usa un servicio de accesibilidad frágil y prohibido por Google Play.
+Android **no permite** que una app normal lea o modifique el cuadro de texto de otra app mediante un servicio en segundo plano. Cualquier proyecto que prometa «interceptar automáticamente lo que escribes» está usando un servicio de accesibilidad frágil y prohibido por Google Play.
 
-El diseño de Cifra es el único estable y seguro:
-
-1. Copias el texto en la app que quieras.
-2. Tocas el botón flotante de Cifra → **Cifrar portapapeles**.
-3. Pegas el token en WhatsApp y envías.
-4. La otra persona copia el token y pulsa **Descifrar** (en la app o en la web).
-
-Es una operación de un toque, no intercepta nada y no molesta mientras escribes.
+La solución correcta y permitida es un **teclado (IME) propio**: el sistema te da acceso legítimo al campo de texto mientras el teclado está activo. Por eso Cifra incluye teclado, y además la burbuja de portapapeles como atajo.
 
 ## Modos de cifrado
 
@@ -45,6 +48,7 @@ La clave privada se guarda cifrada con Android Keystore en almacenamiento privad
 | `FOREGROUND_SERVICE` (+ `SPECIAL_USE`) | Mantener vivo el botón | Servicio en primer plano con notificación |
 | `POST_NOTIFICATIONS` | Notificación del servicio | Android 13+ |
 | `RECEIVE_BOOT_COMPLETED` | Iniciar el botón al encender | Solo si activas el interruptor |
+| `BIND_INPUT_METHOD` | Registrar el teclado Cifra en el sistema | Lo concede Android al activar el teclado |
 
 Cifra **no pide** acceso a internet, contactos, archivos ni accesibilidad.
 
@@ -53,8 +57,10 @@ Cifra **no pide** acceso a internet, contactos, archivos ni accesibilidad.
 1. Descarga el APK de *Releases* (o compílalo tú).
 2. Instálalo (en Android 8+ hay que permitir «instalar apps desconocidas»).
 3. Abre Cifra → guarda una contraseña.
-4. Pulsa **Permiso de superposición** y activa Cifra.
-5. Pulsa **Iniciar burbuja**.
+4. Pulsa **Activar teclado**, habilita *Cifra (teclado seguro)* y elígelo con **Elegir teclado**.
+5. Opcional: pulsa **Permiso de superposición** y **Iniciar burbuja** para el atajo flotante.
+
+Página web desplegada: https://bjzr.github.io/cifra-android/
 
 > El APK es **universal**: el código Kotlin se compila a bytecode Dalvik, independiente de la CPU. Funciona en `arm64-v8a`, `armeabi-v7a`, `x86` y `x86_64` con el mismo archivo. No hay librerías nativas, así que no hacen falta APKs por arquitectura.
 

@@ -5,7 +5,7 @@
     <string name="channel_name">Botón flotante</string>
     <string name="channel_description">Mantiene el botón flotante de Cifra disponible.</string>
     <string name="notification_title">Cifra está activo</string>
-    <string name="notification_text">Toca el botón flotante para cifrar o descifrar el portapapeles.</string>
+    <string name="notification_text">Un toque cifra o descifra el portapapeles. Mantén pulsado para el menú.</string>
     <string name="start_overlay">Iniciar burbuja</string>
     <string name="stop_overlay">Detener burbuja</string>
 
@@ -35,4 +35,12 @@
     <string name="error_crypto">Error: %1$s</string>
     <string name="copied">Copiado al portapapeles.</string>
     <string name="version_label">Cifra v%1$s · cifrado local, sin conexión</string>
+
+    <string name="ime_label">Cifra (teclado seguro)</string>
+    <string name="ime_subtype">Español · Cifra</string>
+    <string name="keyboard_write_first">Escribe el mensaje antes de cifrar.</string>
+    <string name="keyboard_need_password">Guarda una contraseña en Cifra primero.</string>
+    <string name="keyboard_encrypted">Texto cifrado en el campo.</string>
+    <string name="keyboard_decrypted">Texto descifrado en el campo.</string>
+    <string name="overlay_tap_hint">Un toque cifra/descifra el portapapeles · mantén pulsado para el menú.</string>
 </resources>

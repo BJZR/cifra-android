@@ -16,7 +16,8 @@ Los archivos de preferencias se excluyen explícitamente de copias de seguridad 
 ## Datos que NO se guardan
 
 - Los textos que cifras o descifras.
-- El contenido del portapapeles (la app solo lo lee cuando pulsas un botón).
+- Lo que escribes con el teclado Cifra: las teclas se envían directamente al campo de texto de la app activa y no se registran ni se envían a ningún sitio.
+- El contenido del portapapeles (la app solo lo lee cuando pulsas un botón o la burbuja).
 - Mensajes, contactos, ubicación, fotos ni historial de conversaciones.
 
 ## Permisos
